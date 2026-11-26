@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="DragForShare makes it simple to share files and notes between connected devices.">
+  <title>DragForShare — Share without the extra steps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="DragForShare home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 7h10a7 7 0 0 1 0 14h-4M24 25H14a7 7 0 0 1 0-14h4" /></svg></span>
+        <span>DragForShare</span>
+      </a>
+      <div class="header-right">
+        <span class="connection-pill"><i id="connectionDot"></i><span id="connectionStatus">Connecting</span></span>
+        <div id="guestActions" class="auth-actions">
+          <button class="button button-ghost" type="button" data-auth-open="login">Log in</button>
+          <button class="button button-dark" type="button" data-auth-open="register">Create account</button>
+        </div>
+        <div id="userActions" class="user-actions" hidden>
+          <span class="avatar" id="userAvatar">G</span>
+          <span class="signed-in-label">Signed in as <strong id="signedInName"></strong></span>
+          <button class="button button-ghost" id="logoutButton" type="button">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> SIMPLE SHARING, RIGHT HERE</div>
+          <h1>Move it over.<br><span>Share it simply.</span></h1>
+          <p>Send files and quick notes between devices on the same detected network. No codes, no setup, no account required.</p>
+          <div class="intro-points"><span><b>✓</b> No room codes</span><span><b>✓</b> Guest sharing</span><span><b>✓</b> Optional account</span></div>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-card art-card-back"><span class="art-file purple">PDF</span><span><b>Project brief</b><small>2.4 MB</small></span><i>↗</i></div>
+          <div class="art-card art-card-front"><span class="art-file mint">IMG</span><span><b>Weekend-photo.png</b><small>Shared just now</small></span><i class="checkmark">✓</i></div>
+          <div class="art-center"><svg viewBox="0 0 64 64"><path d="M32 43V12m0 0L20 24m12-12 12 12M14 39v10a5 5 0 0 0 5 5h26a5 5 0 0 0 5-5V39"/></svg></div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="File and message sharing">
+        <section class="panel transfer-panel">
+          <div class="panel-title-row">
+            <div><div class="section-kicker">01 / SEND A FILE</div><h2>Drop, select, send.</h2><p class="panel-subtitle">Choose one or more files to share with connected devices.</p></div>
+            <span class="limit-chip">Up to 100 MB</span>
+          </div>
+          <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Choose files or drag files here">
+            <input id="fileInput" type="file" multiple hidden>
+            <div class="upload-illustration"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V9m0 0L15 18m9-9 9 9M9 29v8a4 4 0 0 0 4 4h22a4 4 0 0 0 4-4v-8"/></svg></div>
+            <h3>Drag your files here</h3>
+            <p>or <button id="browseFiles" class="browse-button" type="button">browse files</button> from your device</p>
+            <span class="drop-caption">Your files appear for devices on your detected network.</span>
+          </div>
+          <div id="uploadStatus" class="upload-status" aria-live="polite"></div>
+          <div class="list-heading"><h3>Shared files</h3><span id="fileCount">0 files</span></div>
+          <div id="fileList" class="file-list empty-state"><div class="empty-icon">↥</div><strong>Nothing shared yet</strong><span>Files shared on this network will show up here.</span></div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel network-panel">
+            <div class="section-kicker">YOUR SHARING SPACE</div>
+            <div class="network-heading"><span class="network-icon"><svg viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6.5 12.5a9 9 0 0 1 11 0M10 16a3.5 3.5 0 0 1 4 0M12 20h.01"/></svg></span><div><h2>Connected network</h2><p>Devices are grouped automatically.</p></div></div>
+            <div class="device-count"><strong id="deviceCount">1</strong><span>devices connected</span><span class="live-indicator"><i></i> LIVE</span></div>
+            <div class="network-footnote">Open DragForShare on another device using the same Wi-Fi or network to exchange files and notes.</div>
+          </section>
+          <section class="panel message-panel">
+            <div class="section-kicker">02 / SEND A NOTE</div><h2>A quick message.</h2><p class="panel-subtitle">Share a link, reminder, or short note.</p>
+            <form id="messageForm" class="message-form">
+              <textarea id="messageInput" maxlength="2000" rows="3" placeholder="Type your message here…"></textarea>
+              <div class="message-submit-row"><span>Up to 2,000 characters</span><button class="button button-dark" type="submit">Send note <span>↗</span></button></div>
+            </form>
+            <div class="list-heading message-list-heading"><h3>Recent notes</h3><button id="clearMessages" class="clear-button" type="button">Clear view</button></div>
+            <div id="messageList" class="message-list empty-state">No notes yet.</div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="how-strip">
+        <div><span class="step-number">1</span><p><strong>Open DragForShare</strong><small>Use the same detected network.</small></p></div>
+        <div><span class="step-number">2</span><p><strong>Drop or write</strong><small>Send a file or a quick note.</small></p></div>
+        <div><span class="step-number">3</span><p><strong>Pick it up</strong><small>Download it on another device.</small></p></div>
+      </section>
+      <div class="privacy-note"><span class="privacy-symbol">i</span><p><strong>A note about privacy</strong> Devices sharing the same detected network address may see the same files and messages. The platform owner can review shared content for moderation. Avoid sharing sensitive information. This service does not provide end-to-end encryption. Shared files and notes expire after 30 minutes.</p></div>
+    </main>
+    <footer><a class="brand footer-brand" href="/"><span class="brand-mark">D</span><span>DragForShare</span></a><span>Simple sharing, fewer steps.</span><a href="/admin.html">Owner area</a></footer>
+  </div>
+
+  <div id="authModal" class="modal-backdrop" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button id="closeAuth" class="modal-close" type="button" aria-label="Close">×</button>
+      <div class="modal-brand"><span class="brand-mark">D</span></div>
+      <div class="section-kicker">YOUR OPTIONAL ACCOUNT</div>
+      <h2 id="authTitle">Welcome back.</h2>
+      <p id="authDescription" class="auth-description">Log in to use your DragForShare account. You can always continue sharing as a guest.</p>
+      <div class="auth-tabs"><button id="loginTab" class="auth-tab active" type="button">Log in</button><button id="registerTab" class="auth-tab" type="button">Create account</button></div>
+      <form id="authForm">
+        <label for="authUsername">Username</label>
+        <input id="authUsername" name="username" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" placeholder="e.g. chimiste_01" required>
+        <label for="authPassword">Password</label>
+        <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" placeholder="At least 10 characters" required>
+        <p id="authError" class="auth-error" role="alert"></p>
+        <button id="authSubmit" class="button button-dark auth-submit" type="submit">Log in</button>
+      </form>
+      <p class="auth-small">Account is optional. Guest sharing remains available without signing up.</p>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

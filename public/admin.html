@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Owner Admin — DragForShare</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .admin-wrap{max-width:1100px;margin:48px auto;padding:0 22px}.admin-card{background:#fff;border:1px solid #e6eaf0;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 30px #1720330a}.admin-form{display:flex;gap:10px;max-width:520px}.admin-form input{flex:1;min-width:0;padding:13px;border:1px solid #ccd4df;border-radius:10px}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.metric{background:#f4f7fb;padding:18px;border-radius:12px}.metric strong{display:block;font-size:28px}.admin-table{width:100%;border-collapse:collapse;font-size:14px}.admin-table th,.admin-table td{text-align:left;padding:11px;border-bottom:1px solid #edf0f4;overflow-wrap:anywhere}.admin-table button{border:0;background:#fff0f0;color:#b42318;padding:8px 10px;border-radius:8px;cursor:pointer}.admin-hidden{display:none}.admin-muted{color:#657184}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.admin-head button{padding:10px 14px;border:1px solid #d6dce5;background:white;border-radius:9px;cursor:pointer}@media(max-width:600px){.admin-form{flex-direction:column}.admin-table{font-size:12px}}
+  </style>
+</head>
+<body><div class="page-shell"><header class="topbar"><a class="brand" href="/"><span class="brand-mark">D</span><span>DragForShare</span></a><span class="secure-label">Private owner area</span></header>
+<main class="admin-wrap"><p class="eyebrow">PLATFORM CONTROL</p><h1>Owner dashboard</h1><p class="admin-muted">Only use this page as the platform owner. Activity is grouped by detected network address; this is approximate and not a verified identity.</p>
+<section id="loginCard" class="admin-card"><h2>Owner sign in</h2><form id="loginForm" class="admin-form"><input id="password" type="password" autocomplete="current-password" placeholder="Owner password" required><button class="button button-primary" type="submit">Sign in</button></form><p id="loginError" role="alert"></p></section>
+<section id="dashboard" class="admin-hidden"><div class="admin-head"><h2>Platform overview</h2><div><button id="refresh">Refresh</button> <button id="logout">Sign out</button></div></div>
+<div class="admin-grid"><div class="metric"><strong id="networks">—</strong><span>Detected network groups</span></div><div class="metric"><strong id="devices">—</strong><span>Connected devices</span></div><div class="metric"><strong id="files">—</strong><span>Shared files</span></div><div class="metric"><strong id="messages">—</strong><span>Messages</span></div><div class="metric"><strong id="storage">—</strong><span>Current file storage</span></div></div>
+<div class="admin-card"><h2>Recent shared files</h2><p class="admin-muted">The owner can see file names, sizes and detected network-group labels, and remove files.</p><div style="overflow:auto"><table class="admin-table"><thead><tr><th>File</th><th>Size</th><th>Network</th><th>Uploaded</th><th></th></tr></thead><tbody id="fileRows"></tbody></table></div></div>
+<div class="admin-card"><h2>Recent messages</h2><p class="admin-muted">Messages are visible to the owner for moderation. Tell visitors this clearly in your privacy notice.</p><div style="overflow:auto"><table class="admin-table"><thead><tr><th>Message</th><th>Network</th><th>Sent</th><th></th></tr></thead><tbody id="messageRows"></tbody></table></div></div>
+</section></main></div>
+<script src="/admin.js"></script></body></html>
